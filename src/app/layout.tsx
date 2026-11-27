@@ -2,12 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Fraunces, Inter } from 'next/font/google';
 import './globals.css';
 import { LenisProvider } from '@/lib/useLenis';
-import { Nav } from '@/components/layout/Nav';
-import { Footer } from '@/components/layout/Footer';
-import { Grain } from '@/components/layout/Grain';
-import { MobileMenuShell } from '@/components/layout/MobileMenuShell';
-import ClientOnly from '@/components/layout/ClientOnly';
-import { AppProviders } from '@/components/layout/AppProviders';
+import { SiteChrome } from '@/components/layout/SiteChrome';
 
 const fraunces = Fraunces({
   variable: '--font-fraunces',
@@ -111,15 +106,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <LenisProvider>
-          <AppProviders>
-            <ClientOnly>
-              <Nav />
-              <MobileMenuShell />
-            </ClientOnly>
-            <main id="main-content">{children}</main>
-            <Footer />
-            <Grain />
-          </AppProviders>
+          <SiteChrome>{children}</SiteChrome>
         </LenisProvider>
       </body>
     </html>
